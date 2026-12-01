@@ -67,7 +67,7 @@ footer{padding:30px 0 40px;text-align:center;color:var(--muted);font-size:14px;b
 </head>
 <body>
 <nav><div class="wrap">
-  <a href="#about">من نحن</a><a href="#issues">الأعداد</a><a href="#articles">المقالات</a><a href="#quotes">اقتباسات</a><a href="#news">الأخبار</a><a href="#join">شارك</a><a href="#follow">تابعنا</a>
+  <a href="#about">من نحن</a><a href="#issues">الأعداد</a><a href="#articles">المقالات</a><a href="#quotes">اقتباسات</a><a href="#news">الأخبار</a><a href="#events">المواعيد</a><a href="#join">شارك</a><a href="#follow">تابعنا</a>
   <button id="theme" type="button" aria-label="تبديل المظهر">☾ / ☀</button>
 </div></nav>
 
@@ -138,7 +138,13 @@ footer{padding:30px 0 40px;text-align:center;color:var(--muted);font-size:14px;b
   <div class="grid" id="newsGrid"></div>
 </div></section>
 
-<section id="join" class="alt"><div class="wrap">
+<section id="events" class="alt"><div class="wrap">
+  <h2>مواعيد الفعاليات</h2>
+  <p class="lead">ندوات وفعاليات النشرة الثقافية.</p>
+  <div class="grid" id="eventsGrid"></div>
+</div></section>
+
+<section id="join"><div class="wrap">
   <h2>كيف أشارك؟</h2>
   <p class="lead">يمكنك المشاركة بأي موهبة تمتلكها:</p>
   <div class="grid">
@@ -187,6 +193,11 @@ const QUOTES=[
   {img:"q2.jpg",alt:"اقتباس لهنري ماتيس"},
   {img:"q3.jpg",alt:"اقتباس لماري كيوري"}
 ];
+const EVENTS=[
+  {date:"الأربعاء 2/12/2026 · قادمة",title:"ندوة تعريفية",text:"ندوة تعريفية لطلبة قسم الهندسة الكيميائية، المرحلة الأولى."},
+  {date:"الفصل الدراسي الثاني · قريباً",title:"ناقلات",text:"كيفية تصميم ناقلات دوائية لعلاج الأورام السرطانية، ودور المهندس الكيميائي."},
+  {date:"الأربعاء 4/11/2026 · انتهت",title:"دراسة تحليلية للنفايات في محافظة ميسان",text:"ندوة لمناقشة النفايات الموجودة داخل محافظة ميسان وطرق معالجتها."}
+];
 const NEWS=[
   {date:"حملة تطوعية",title:"حملة التشجير الطلابية",text:"أعلن طلبة قسم الهندسة الكيميائية عن حملة التشجير الطلابية: لجامعة مُزهِرة بخضار الطبيعة. شارك الآن وتطوّع، فكل بذرة تغرسها تعني الحياة.",img:"tree.jpg",full:true},
   {date:"رياضة",title:"بطولة كرة القدم للجامعات",text:"النتيجة النهائية: الكيمياوي 4 – 1 هندسة كهرباء. اقرأ أبرز الأخبار الرياضية في العدد الثاني.",img:"football.jpg",full:true,link:"issue2.pdf",btn:"العدد الثاني ←"}
@@ -207,7 +218,7 @@ function fill(id,items){
     box.append(c);
   });
 }
-fill("issuesGrid",ISSUES);fill("articlesGrid",ARTICLES);fill("newsGrid",NEWS);
+fill("eventsGrid",EVENTS);fill("issuesGrid",ISSUES);fill("articlesGrid",ARTICLES);fill("newsGrid",NEWS);
 const strip=document.getElementById("strip");
 QUOTES.forEach(function(q){const im=document.createElement("img");im.src=q.img;im.alt=q.alt;im.loading="lazy";strip.append(im);});
 document.getElementById("nextQ").addEventListener("click",function(){strip.scrollBy({left:-strip.clientWidth*0.8,behavior:"smooth"});});
